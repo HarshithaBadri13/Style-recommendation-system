@@ -34,9 +34,35 @@ function renderCatalogs() {
   container.querySelectorAll('.catalog-card').forEach(card => {
     card.addEventListener('click', () => {
       const gender = card.dataset.gender;
-      window.dispatchEvent(new CustomEvent('sz:toast', { detail: { msg: `📖 Opening ${gender}'s catalog...` } }));
+      const catalog = catalogs.find(c => c.gender === gender);
+      showGenderCatalog(gender, catalog);
     });
   });
+}
+
+function showGenderCatalog(gender, catalog) {
+  const resultsSection = document.getElementById('inspiration-results');
+  const productsGrid = document.getElementById('inspo-products');
+  const titleElem = document.getElementById('inspo-title');
+  const descElem = document.getElementById('inspo-desc');
+
+  if (!resultsSection || !productsGrid) return;
+
+  const catalogOutfits = outfits.filter(p => p.gender === gender);
+  const label = catalog ? catalog.name : `${gender === 'men' ? "Men's" : "Women's"} Catalog`;
+
+  titleElem.innerHTML = `<span class="gradient-text">${label}</span> (${catalogOutfits.length} Outfits)`;
+  descElem.textContent = catalog ? catalog.description : 'Curated outfits across every occasion.';
+
+  productsGrid.innerHTML = catalogOutfits.map(p => renderProductCard(p)).join('');
+  attachCardListeners(productsGrid);
+
+  resultsSection.style.display = 'block';
+  setTimeout(() => {
+    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+
+  window.dispatchEvent(new CustomEvent('sz:toast', { detail: { msg: `📖 Showing ${catalogOutfits.length} outfits in ${label}` } }));
 }
 
 function renderTrending() {

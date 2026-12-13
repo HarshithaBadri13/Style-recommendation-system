@@ -59,8 +59,8 @@ export function generateRecommendations(state, { scroll = true, notify = true } 
   const occasion  = state.occasion  || 'casual';
   const bodyType  = state.bodyType  || 'hourglass';
 
-  // Filter products
-  const filteredOutfits = filterProducts(outfits,   gender, occasion, bodyType, 4);
+  // Filter products (show up to 8 outfits so users see more looks)
+  const filteredOutfits = filterProducts(outfits,   gender, occasion, bodyType, 8);
   const filteredFootwear = filterProducts(footwear,  gender, occasion, null,   3);
   const filteredJewellery= filterProducts(jewellery, gender, occasion, null,   3);
 
@@ -89,14 +89,13 @@ export function generateRecommendations(state, { scroll = true, notify = true } 
 }
 
 function filterProducts(products, gender, occasion, bodyType, limit) {
-  let filtered = products.filter(p => (!p.gender || p.gender === gender) && p.occasion === occasion);
-  if (bodyType && filtered.length > 0) {
-    const bodyFiltered = filtered.filter(p => !p.bodyType || p.bodyType.includes(bodyType));
-    if (bodyFiltered.length > 0) filtered = bodyFiltered;
+  const base = products.filter(p => (!p.gender || p.gender === gender) && p.occasion === occasion);
+  if (bodyType && base.length > 0) {
+    const exact = shuffleArray(base.filter(p => !p.bodyType || p.bodyType.includes(bodyType)));
+    const others = shuffleArray(base.filter(p => p.bodyType && !p.bodyType.includes(bodyType)));
+    return [...exact, ...others].slice(0, limit);
   }
-  // Shuffle for variety
-  filtered = shuffleArray(filtered);
-  return filtered.slice(0, limit);
+  return shuffleArray(base).slice(0, limit);
 }
 
 function shuffleArray(arr) {

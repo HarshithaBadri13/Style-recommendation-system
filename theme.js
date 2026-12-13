@@ -1,6 +1,9 @@
 // ── theme.js ─────────────────────────────────────────────────
+let memoryTheme = 'dark';
+
 export function initTheme() {
-  const saved = localStorage.getItem('sz-theme') || 'dark';
+  let saved = memoryTheme;
+  try { saved = localStorage.getItem('sz-theme') || 'dark'; } catch {}
   applyTheme(saved);
   const btn = document.getElementById('theme-toggle');
   if (btn) {
@@ -12,8 +15,9 @@ export function initTheme() {
 }
 
 function applyTheme(theme) {
+  memoryTheme = theme;
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('sz-theme', theme);
+  try { localStorage.setItem('sz-theme', theme); } catch {}
   const thumb = document.querySelector('#theme-toggle .toggle-thumb');
   if (thumb) thumb.textContent = theme === 'dark' ? '🌙' : '☀️';
 }

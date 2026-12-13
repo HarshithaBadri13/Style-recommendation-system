@@ -3,14 +3,16 @@ import { outfits, footwear, jewellery, trendingItems } from './data.js';
 
 const KEY = 'sz-favorites';
 const ALL_PRODUCTS = [...outfits, ...footwear, ...jewellery, ...trendingItems];
+let memoryFavorites = [];
 
 export function loadFavorites() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-  catch { return []; }
+  try { return JSON.parse(localStorage.getItem(KEY)) || memoryFavorites; }
+  catch { return memoryFavorites; }
 }
 
 export function saveFavorites(ids) {
-  localStorage.setItem(KEY, JSON.stringify(ids));
+  memoryFavorites = [...ids];
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch {}
 }
 
 export function isFavorite(id) {

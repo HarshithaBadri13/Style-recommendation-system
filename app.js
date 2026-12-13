@@ -16,7 +16,7 @@ const state = {
   recommended: false
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   console.log('👗 Styliosenz.ai initializing...');
   
   // 1. Initialize core modules
@@ -64,7 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   console.log('✨ Styliosenz.ai Ready!');
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 
 /**
  * Global Toast Notification
