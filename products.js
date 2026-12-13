@@ -60,12 +60,17 @@ export function attachCardListeners(scope = document) {
       e.stopPropagation();
       const pid = btn.dataset.productId;
       const dd  = document.getElementById(`dropdown-${pid}`);
+      const card = btn.closest('.product-card');
       if (!dd) return;
       // Close all others
       document.querySelectorAll('.buy-now-dropdown.open').forEach(el => {
-        if (el !== dd) el.classList.remove('open');
+        if (el !== dd) {
+          el.classList.remove('open');
+          el.closest('.product-card')?.classList.remove('dropdown-open');
+        }
       });
-      dd.classList.toggle('open');
+      const isOpen = dd.classList.toggle('open');
+      if (card) card.classList.toggle('dropdown-open', isOpen);
     });
   });
 
@@ -85,9 +90,15 @@ export function attachCardListeners(scope = document) {
   });
 
   // Close dropdowns on outside click
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.buy-now-dropdown.open').forEach(el => el.classList.remove('open'));
-  }, { once: false });
+  if (!document.body.dataset.szDropdownListener) {
+    document.body.dataset.szDropdownListener = '1';
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.buy-now-dropdown.open').forEach(el => {
+        el.classList.remove('open');
+        el.closest('.product-card')?.classList.remove('dropdown-open');
+      });
+    });
+  }
 }
 
 function getStars(rating) {

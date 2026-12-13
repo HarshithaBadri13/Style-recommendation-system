@@ -8,9 +8,9 @@
   <meta name="description" content="Get personalized AI fashion recommendations, outfit inspiration, and expert styling advice. Capture your look and find the perfect outfit! #AIFashion #StyleRecommendation">
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="responsive.css">
   
   <!-- Favicon (placeholder image from Unsplash) -->
   <link rel="icon" type="image/png" href="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=32&q=80">
@@ -32,11 +32,11 @@
       </ul>
       
       <div class="nav-actions">
-        <button id="theme-toggle" title="Toggle Dark/Light Mode">
+        <button id="theme-toggle" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
           <div class="toggle-thumb">🌙</div>
         </button>
         <a href="#style-profile" class="btn btn-primary btn-sm">Get Started</a>
-        <button class="hamburger">
+        <button class="hamburger" aria-label="Toggle navigation menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -48,10 +48,12 @@
      <ul class="nav-links">
         <li><a href="#hero">Home</a></li>
         <li><a href="#style-profile">AI Stylist</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
         <li><a href="#trending">Trending</a></li>
         <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#favorites">Favorites</a></li>
+        <li><a href="#favorites">Saved</a></li>
       </ul>
+      <a href="#style-profile" class="btn btn-primary btn-sm mt-3" style="width: 100%; justify-content: center;">Get Started</a>
   </div>
 
   <!-- ── Hero Section ── -->
@@ -209,27 +211,25 @@
            </div>
          </div>
          
-         <div class="grid-2 mt-4">
-           <!-- Footwear -->
-           <div class="rec-section">
-             <div class="rec-category-label">
-               <div class="rec-category-icon footwear">👠</div>
-               <h3 class="rec-section-title">Best Footwear</h3>
-             </div>
-             <div class="products-grid" id="rec-footwear">
-                <!-- Injected here -->
-             </div>
+         <!-- Footwear -->
+         <div class="rec-section mb-3 mt-4">
+           <div class="rec-category-label">
+             <div class="rec-category-icon footwear">👠</div>
+             <h3 class="rec-section-title">Best Footwear</h3>
            </div>
-           
-           <!-- Jewellery -->
-           <div class="rec-section">
-             <div class="rec-category-label">
-               <div class="rec-category-icon jewellery">💍</div>
-               <h3 class="rec-section-title">Jewellery Pieces</h3>
-             </div>
-             <div class="products-grid" id="rec-jewellery">
-                <!-- Injected here -->
-             </div>
+           <div class="products-grid products-grid-3" id="rec-footwear">
+              <!-- Injected here -->
+           </div>
+         </div>
+         
+         <!-- Jewellery -->
+         <div class="rec-section mt-4">
+           <div class="rec-category-label">
+             <div class="rec-category-icon jewellery">💍</div>
+             <h3 class="rec-section-title">Jewellery Pieces</h3>
+           </div>
+           <div class="products-grid products-grid-3" id="rec-jewellery">
+              <!-- Injected here -->
            </div>
          </div>
       </div>
@@ -304,11 +304,11 @@
   <section id="inspiration-results" class="section" style="display: none;">
     <div class="container">
       <div class="glass-panel p-4 anim-fade-in">
-        <div class="section-header" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+        <div class="section-header" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem;">
           <h2 class="section-heading" id="inspo-title" style="font-size: 2rem;">Shop the <span class="gradient-text">Look</span></h2>
           <p id="inspo-desc" style="color: var(--text-secondary);"></p>
         </div>
-        <div class="products-grid" id="inspo-products" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+        <div class="products-grid" id="inspo-products">
           <!-- Filtered products injected here -->
         </div>
         <div class="text-center mt-4">
@@ -382,10 +382,18 @@
           <div class="logo">STYLIOSENZ.AI</div>
           <p>The ultimate destination for AI-driven fashion styling. Empowering your style journey with technology and expertise.</p>
           <div class="footer-social">
-            <a href="#">𝕏</a>
-            <a href="#"></a>
-            <a href="#"></a>
-            <a href="#"></a>
+            <a href="#" aria-label="X / Twitter" title="X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" title="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+            </a>
           </div>
         </div>
         
@@ -427,6 +435,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

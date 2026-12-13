@@ -42,17 +42,18 @@ export function initRecommendations(state) {
       document.querySelectorAll('.tab-btn[data-occasion]').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       state.occasion = tab.dataset.occasion;
-      if (state.recommended) generateRecommendations(state);
+      generateRecommendations(state, { scroll: false, notify: false });
     });
   });
 
-  // Render default
+  // Render default palette and initial recommendations without scrolling
   renderColorPalette(state.skinTone || 'medium');
+  generateRecommendations(state, { scroll: false, notify: false });
 }
 
-export function generateRecommendations(state) {
+export function generateRecommendations(state, { scroll = true, notify = true } = {}) {
   const section = document.getElementById('recommendations');
-  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scroll && section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const gender    = state.gender    || 'women';
   const occasion  = state.occasion  || 'casual';
@@ -76,11 +77,15 @@ export function generateRecommendations(state) {
   state.recommended = true;
 
   // Scroll reveal
-  section.querySelectorAll('.product-card').forEach((card, i) => {
-    card.style.animationDelay = `${i * 0.06}s`;
-  });
+  if (section) {
+    section.querySelectorAll('.product-card').forEach((card, i) => {
+      card.style.animationDelay = `${i * 0.06}s`;
+    });
+  }
 
-  window.dispatchEvent(new CustomEvent('sz:toast', { detail: { msg: '✨ Your personalized looks are ready!' } }));
+  if (notify) {
+    window.dispatchEvent(new CustomEvent('sz:toast', { detail: { msg: '✨ Your personalized looks are ready!' } }));
+  }
 }
 
 function filterProducts(products, gender, occasion, bodyType, limit) {
